@@ -91,7 +91,7 @@ export function MusicToggle() {
       {/* Reproductor de música */}
       <audio
         ref={audioRef}
-        src="./app/public/music/matrox-theme.mp3"
+        src="/music/matrox-theme.mp3"
         preload="none"
         loop
         onPlay={handlePlay}
