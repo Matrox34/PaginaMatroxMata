@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tema claro: paleta predeterminada para clientes que prefieren fondos luminosos. */
+:root {
+  --mm-bg: #f7f4fb;
+  --mm-surface: #ffffff;
+  --mm-panel: #f1ecf7;
+  --mm-text: #221536;
+  --mm-text-muted: #6b5a85;
+  --mm-purple: #7a1fd0;
+  --mm-purple-deep: #4a0f86;
+  --mm-red: #e11d48;
+  --mm-red-deep: #9f1239;
+  --mm-border: rgba(34, 21, 54, 0.14);
+  --mm-glow-1: rgba(122, 31, 208, 0.18);
+  --mm-glow-2: rgba(225, 29, 72, 0.16);
+  --mm-vinyl: linear-gradient(
+    140deg,
+    #efe8f8 0%,
+    #d9c8f0 40%,
+    #c9a8e8 70%,
+    #e8b8c8 100%
+  );
+  --mm-vinyl-ring: rgba(34, 21, 54, 0.12);
+  --mm-vinyl-groove: rgba(74, 15, 134, 0.14);
+}
+
+/* Tema oscuro: conserva la identidad visual original de MatroxMata. */
+.dark {
+  --mm-bg: #0b0512;
+  --mm-surface: #140a20;
+  --mm-panel: #1b0f2e;
+  --mm-text: #f3edfa;
+  --mm-text-muted: #a893c4;
+  --mm-purple: #a855f7;
+  --mm-purple-deep: #6d28d9;
+  --mm-red: #fb4d6d;
+  --mm-red-deep: #be123c;
+  --mm-border: rgba(243, 237, 250, 0.12);
+  --mm-glow-1: rgba(168, 85, 247, 0.28);
+  --mm-glow-2: rgba(251, 77, 109, 0.22);
+  --mm-vinyl: linear-gradient(
+    140deg,
+    #2a1442 0%,
+    #41135f 38%,
+    #6b1a4e 72%,
+    #86204a 100%
+  );
+  --mm-vinyl-ring: rgba(243, 237, 250, 0.22);
+  --mm-vinyl-groove: rgba(243, 237, 250, 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--mm-bg);
+    color: var(--mm-text);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-orbitron), var(--font-inter), sans-serif;
+  }
+  .text-muted-mm {
+    color: var(--mm-text-muted);
+  }
+  .bg-surface-mm {
+    background-color: var(--mm-surface);
+  }
+  .bg-panel-mm {
+    background-color: var(--mm-panel);
+  }
+  .border-mm {
+    border-color: var(--mm-border);
+  }
+  .text-purple-mm {
+    color: var(--mm-purple);
+  }
+  .text-red-mm {
+    color: var(--mm-red);
+  }
+  .gradient-text-mm {
+    background: linear-gradient(
+      100deg,
+      var(--mm-purple) 10%,
+      var(--mm-red) 90%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+}
+
+/* ---------- Turntable / vinyl ---------- */
+@keyframes mm-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vinyl-spin {
+  animation: mm-spin 18s linear infinite;
+}
+.vinyl-spin.paused {
+  animation-play-state: paused;
+}
+.group\/disk:hover .vinyl-spin:not(.paused) {
+  animation-duration: 6s;
+}
+
+@keyframes mm-tonearm-in {
+  from {
+    transform: rotate(-32deg);
+  }
+  to {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes mm-tonearm-out {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(-32deg);
+  }
+}
+.tonearm-on {
+  animation: mm-tonearm-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.tonearm-off {
+  animation: mm-tonearm-out 0.5s ease forwards;
+}
+
+/* ---------- Section transitions ---------- */
+@keyframes mm-disc-swap-in {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.965) rotateX(10deg);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+.section-in {
+  animation: mm-disc-swap-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mm-stagger-in {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.stagger-in > * {
+  animation: mm-stagger-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger-in > *:nth-child(1) {
+  animation-delay: 0.06s;
+}
+.stagger-in > *:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.stagger-in > *:nth-child(3) {
+  animation-delay: 0.22s;
+}
+.stagger-in > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.stagger-in > *:nth-child(5) {
+  animation-delay: 0.38s;
+}
+.stagger-in > *:nth-child(6) {
+  animation-delay: 0.46s;
+}
+
+/* ---------- Marquee (musical maximalism) ---------- */
+@keyframes mm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: mm-marquee 26s linear infinite;
+}
+
+/* ---------- Particles ---------- */
+@keyframes mm-particle-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(var(--mm-px, 24px), -62vh, 0) scale(1.5);
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(calc(var(--mm-px, 24px) * -1.4), -118vh, 0)
+      scale(0.6);
+    opacity: 0;
+  }
+}
+.particle {
+  position: absolute;
+  bottom: -3vh;
+  border-radius: 9999px;
+  animation: mm-particle-float linear infinite;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    var(--mm-purple) 0%,
+    var(--mm-red) 70%
+  );
+  box-shadow: 0 0 8px var(--mm-glow-1);
+}
+
+/* ---------- Music equalizer bars ---------- */
+@keyframes mm-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: mm-eq 0.9s ease-in-out infinite;
+}
+
+/* ---------- Misc ---------- */
+@keyframes mm-pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--mm-glow-1);
+  }
+  50% {
+    box-shadow: 0 0 34px 6px var(--mm-glow-2);
+  }
+}
+.pulse-glow {
+  animation: mm-pulse-glow 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin,
+  .marquee-track,
+  .particle,
+  .eq-bar,
+  .pulse-glow {
+    animation: none !important;
+  }
+  .section-in,
+  .stagger-in > * {
+    animation: none !important;
+  }
+}
