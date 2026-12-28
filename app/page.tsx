@@ -265,7 +265,7 @@ export default function Home() {
             animate={{ opacity: railHiddenByFooter ? 0 : 1, x: railHiddenByFooter ? -40 : 0 }}
             exit={{ opacity: 0, x: -40 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed left-3 top-[44%] z-40 hidden max-h-[calc(100dvh-2rem)] -translate-y-1/2 flex-col items-center overflow-y-auto rounded-[1.5rem] border px-2 py-3 backdrop-blur-xl md:flex"
+            className="disk-rail-scrollbar fixed left-3 top-[44%] z-40 hidden max-h-[calc(100dvh-2rem)] -translate-y-1/2 flex-col items-center overflow-y-auto rounded-[1.5rem] border px-2 py-3 backdrop-blur-xl md:flex"
             style={{
               borderColor: 'var(--mm-border)',
               background: 'var(--mm-surface)',

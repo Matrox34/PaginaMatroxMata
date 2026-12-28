@@ -58,6 +58,8 @@
   }
   html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--mm-purple) var(--mm-bg);
+    scrollbar-width: thin;
   }
   body {
     background-color: var(--mm-bg);
@@ -65,6 +67,35 @@
     font-family: var(--font-inter), system-ui, sans-serif;
     overflow-x: hidden;
   }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mm-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--mm-bg);
+  border-radius: 9999px;
+  background: linear-gradient(var(--mm-purple), var(--mm-purple-deep));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mm-purple);
+}
+
+/* Oculta el indicador del menú de discos sin desactivar su desplazamiento. */
+.disk-rail-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.disk-rail-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @layer utilities {
