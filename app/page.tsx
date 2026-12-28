@@ -11,7 +11,7 @@ import { ProjectsSection } from '@/components/sections/projects-section';
 import { ProcessSection } from '@/components/sections/process-section';
 import { ContactSection } from '@/components/sections/contact-section';
 import { WolfLogo } from '@/components/wolf-logo';
-import { Mail, Phone, MapPin, Instagram, Linkedin, Github } from 'lucide-react';
+import { Mail, MapPin, Instagram, Linkedin, Github } from 'lucide-react';
 
 // Orden de los cuatro discos y sus destinos. 'inicio' corresponde al Hero.
 const DISK_SECTIONS = ['inicio', 'servicios', 'proyectos', 'contacto'];
@@ -48,6 +48,8 @@ function Marquee() {
 }
 
 function Footer() {
+  const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL;
+
   return (
     <footer
       className="border-t pb-24 pt-14 md:pb-14"
@@ -97,12 +99,19 @@ function Footer() {
                 {process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'Configura NEXT_PUBLIC_CONTACT_EMAIL'}
               </a>
             </li>
-            <li className="flex items-center gap-3">
-              <Phone className="h-4 w-4" style={{ color: 'var(--mm-red)' }} />
-              <a href={`tel:${(process.env.NEXT_PUBLIC_CONTACT_PHONE || '').replace(/[^+0-9]/g, '')}`} className="hover:underline">
-                {process.env.NEXT_PUBLIC_CONTACT_PHONE || 'Configura NEXT_PUBLIC_CONTACT_PHONE'}
-              </a>
-            </li>
+            {instagramUrl && (
+              <li className="flex items-center gap-3">
+                <Instagram className="h-4 w-4" style={{ color: 'var(--mm-red)' }} />
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  Instagram
+                </a>
+              </li>
+            )}
             <li className="flex items-center gap-3">
               <MapPin className="h-4 w-4" style={{ color: 'var(--mm-purple)' }} />
               Atención remota y presencial
