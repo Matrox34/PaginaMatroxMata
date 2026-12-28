@@ -5,18 +5,37 @@ import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { setTheme } = useTheme();
+  const [isDark, setIsDark] = useState(true);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'));
+  }, []);
 
-  // Esperamos a montar el componente para leer el tema real sin parpadeos.
-  const isDark = mounted ? resolvedTheme !== 'light' : true;
+  function toggleTheme() {
+    // La clase del documento controla las paletas CSS declaradas en globals.css.
+    const nextIsDark = !document.documentElement.classList.contains('dark');
+    const nextTheme = nextIsDark ? 'dark' : 'light';
+
+    setIsDark(nextIsDark);
+    setTheme(nextTheme);
+    const root = document.documentElement;
+    root.classList.remove('light', 'dark');
+    root.classList.add(nextTheme);
+    root.style.colorScheme = nextTheme;
+
+    try {
+      // next-themes también usa esta clave para restaurar el tema al volver a cargar.
+      localStorage.setItem('theme', nextTheme);
+    } catch (error) {
+      console.error('No se pudo guardar la preferencia de tema:', error);
+    }
+  }
 
   return (
     <button
       type="button"
-      onClick={() => mounted && setTheme(isDark ? 'light' : 'dark')}
+      onClick={toggleTheme}
       aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
       aria-pressed={!isDark}
       title={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
