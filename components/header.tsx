@@ -104,7 +104,19 @@ export function Header({ active }: { active: string }) {
                 <motion.a
                   key={link.id}
                   href={`#${link.id}`}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    const target = document.getElementById(link.id);
+                    if (!target) {
+                      console.error(`No se encontró la sección "${link.id}".`);
+                      return;
+                    }
+
+                    // El desplazamiento explícito evita que el cierre animado cancele la navegación.
+                    window.history.pushState(null, '', `#${link.id}`);
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    setOpen(false);
+                  }}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
