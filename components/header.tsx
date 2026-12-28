@@ -112,10 +112,13 @@ export function Header({ active }: { active: string }) {
                       return;
                     }
 
-                    // El desplazamiento explícito evita que el cierre animado cancele la navegación.
                     window.history.pushState(null, '', `#${link.id}`);
-                    target.scrollIntoView({ behavior: 'smooth' });
                     setOpen(false);
+                    // Espera al cierre de 300 ms para evitar que la animación interrumpa el scroll.
+                    window.setTimeout(
+                      () => target.scrollIntoView({ behavior: 'smooth' }),
+                      350
+                    );
                   }}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
